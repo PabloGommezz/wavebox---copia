@@ -4,14 +4,22 @@ import 'package:just_audio/just_audio.dart';
 class WaveboxAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   final _player = AudioPlayer();
 
-  WaveboxAudioHandler() {
-    _player.playbackEventStream.listen(_broadcastState);
-    _player.processingStateStream.listen((state) {
-      if (state == ProcessingState.completed) {
-        skipToNext();
+   WaveboxAudioHandler() {
+  _player.playbackEventStream.listen(_broadcastState);
+  _player.processingStateStream.listen((state) async {
+    if (state == ProcessingState.completed) {
+      final q = queue.value;
+      final current = playbackState.value.queueIndex ?? 0;
+      final next = current + 1;
+      if (next < q.length) {
+        await _player.seek(Duration.zero, index: next);
+        await _player.play();
+      } else {
+        await _player.seek(Duration.zero, index: 0);
       }
-    });
-  }
+    }
+  });
+}
 
   void _broadcastState(PlaybackEvent event) {
     final playing = _player.playing;
