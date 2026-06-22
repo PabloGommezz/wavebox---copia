@@ -1,0 +1,50 @@
+name: wavebox
+description: Your personal music player
+
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Audio playback + background
+  just_audio: ^0.9.40
+  just_audio_background: ^0.0.1-beta.12
+  audio_service: ^0.18.18
+
+  # File picking
+  file_picker: ^8.1.2
+
+  # Permissions
+  permission_handler: ^11.3.1
+
+  # Persistence
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Metadata from MP3
+  audiotags: ^1.4.5
+
+  # UI utilities
+  flutter_slidable: ^3.1.1
+  google_fonts: ^6.2.1
+
+  # Utils
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  uuid: ^4.5.1
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
